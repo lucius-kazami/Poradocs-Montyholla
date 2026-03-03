@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результат</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            {% if 'ПОБЕДА' in result %}
+            color: #4CAF50;
+            text-shadow: 2px 2px 4px rgba(76, 175, 80, 0.3);
+            {% else %}
+            color: #f44336;
+            text-shadow: 2px 2px 4px rgba(244, 67, 54, 0.3);
+            {% endif %}
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .result-icon {
+            font-size: 6em;
+            margin: 30px 0;
+            animation: rotate 0.5s ease-out;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(-180deg) scale(0); }
+            to { transform: rotate(0) scale(1); }
+        }
+
+        .car-info {
+            background: linear-gradient(145deg, #f6f9fc, #eef2f7);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .car-info p {
+            color: #4a3f5c;
+            font-size: 1.3em;
+            margin: 10px 0;
+        }
+
+        .car-info .door-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #667eea;
+            display: inline-block;
+            padding: 10px 30px;
+            background: white;
+            border-radius: 50px;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .play-again {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+
+        .play-again:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 215, 0, 0.1) 10px,
+                rgba(255, 215, 0, 0.1) 20px
+            );
+            animation: confetti 10s linear infinite;
+        }
+
+        @keyframes confetti {
+            from { background-position: 0 0; }
+            to { background-position: 100% 100%; }
+        }
+
+        .quote {
+            color: #888;
+            font-style: italic;
+            margin-top: 40px;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .result-icon {
+                font-size: 4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% if 'ПОБЕДА' in result %}
+    <div class="confetti"></div>
+    {% endif %}
+
+    <div class="container">
+        <h1>{{ result }}</h1>
+
+        <div class="result-icon">
+            {% if 'ПОБЕДА' in result %}
+            🏆 🚗 🏆
+            {% else %}
+            🐐 🐐 🐐
+            {% endif %}
+        </div>
+
+        <div class="car-info">
+            <p>🚗 Автомобиль находился за дверью</p>
+            <div class="door-number">🚪 {{car}}</div>
+        </div>
+
+        <a href="/start" class="play-again">
+            🔄 Сыграть еще раз
+        </a>
+
+        <p class="quote">
+            {% if 'ПОБЕДА' in result %}
+            "Удача любит смелых! ✨"
+            {% else %}
+            "Не расстраивайтесь! В следующий раз повезет! 🍀"
+            {% endif %}
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Решающий момент</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            animation: fadeScale 0.5s ease-out;
+        }
+
+        @keyframes fadeScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h2 {
+            color: #4a3f5c;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .chosen-door {
+            background: linear-gradient(145deg, #4CAF50, #45a049);
+            color: white;
+            padding: 20px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            margin: 30px 0;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .opened-door {
+            background: linear-gradient(145deg, #f1c40f, #f39c12);
+            color: white;
+            padding: 20px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            margin: 30px 0;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goat-emoji {
+            font-size: 3em;
+            margin: 20px 0;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .question {
+            color: #4a3f5c;
+            font-size: 1.8em;
+            margin: 40px 0 30px;
+            font-weight: 700;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        form {
+            display: inline-block;
+        }
+
+        .decision-btn {
+            padding: 18px 40px;
+            font-size: 1.3em;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 200px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .yes-btn {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.4);
+        }
+
+        .no-btn {
+            background: linear-gradient(45deg, #f44336, #e53935);
+            color: white;
+        }
+
+        .no-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(244, 67, 54, 0.4);
+        }
+
+        .statistics {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .decision-btn {
+                width: 100%;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🎪 Момент истины!</h2>
+
+        <div class="chosen-door">
+            Вы выбрали дверь {{user_choice}}
+        </div>
+
+        <div class="opened-door">
+            Ведущий открыл дверь {{opened}}
+        </div>
+
+        <div class="goat-emoji">
+            🐐🐐🐐
+        </div>
+
+        <p class="question">Хотите изменить свое решение?</p>
+
+        <div class="buttons">
+            <form method="post" action="/final">
+                <button type="submit" name="switch" value="yes" class="decision-btn yes-btn">
+                    ✅ Да, поменять
+                </button>
+            </form>
+            <form method="post" action="/final">
+                <button type="submit" name="switch" value="no" class="decision-btn no-btn">
+                    ❌ Нет, оставить
+                </button>
+            </form>
+        </div>
+
+        <div class="statistics">
+            <div class="stat">
+                <span class="stat-value">67%</span>
+                <span class="stat-label">При смене</span>
+            </div>
+            <div class="stat">
+                <span class="stat-value">33%</span>
+                <span class="stat-label">Без смены</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выберите дверь</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #4a3f5c;
+            font-size: 2em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        .doors-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        form {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .door-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: doorAppear 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .door-btn:nth-child(1) { animation-delay: 0.1s; }
+        .door-btn:nth-child(2) { animation-delay: 0.2s; }
+        .door-btn:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes doorAppear {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .door-btn:hover {
+            transform: translateY(-15px) scale(1.05);
+        }
+
+        .door-btn:hover .door {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .door {
+            width: 180px;
+            height: 240px;
+            background: linear-gradient(145deg, #8B4513, #5D2906);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 5px solid #DAA520;
+        }
+
+        .door:before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            right: 10px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.5), transparent);
+        }
+
+        .door-number {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .door-handle {
+            width: 30px;
+            height: 30px;
+            background: #DAA520;
+            border-radius: 50%;
+            margin-top: 20px;
+            box-shadow: inset -2px -2px 5px rgba(0,0,0,0.3);
+        }
+
+        .hint {
+            color: #888;
+            margin-top: 40px;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        .probability {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            color: #667eea;
+            font-weight: 600;
+            border: 2px dashed #667eea;
+        }
+
+        @media (max-width: 700px) {
+            .door {
+                width: 140px;
+                height: 200px;
+            }
+
+            .door-number {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🚪 Выберите дверь</h2>
+        <p class="subtitle">За одной из них - автомобиль! 🏎️</p>
+
+        <form method="post" action="/choose">
+            <button type="submit" name="door" value="1" class="door-btn">
+                <div class="door">
+                    <span class="door-number">1</span>
+                    <div class="door-handle"></div>
+                </div>
+            </button>
+            <button type="submit" name="door" value="2" class="door-btn">
+                <div class="door">
+                    <span class="door-number">2</span>
+                    <div class="door-handle"></div>
+                </div>
+            </button>
+            <button type="submit" name="door" value="3" class="door-btn">
+                <div class="door">
+                    <span class="door-number">3</span>
+                    <div class="door-handle"></div>
+                </div>
+            </button>
+        </form>
+
+        <p class="hint">🎯 Нажмите на дверь, чтобы сделать выбор</p>
+
+        <div class="probability">
+            💡 Подсказка: Шанс выиграть при смене двери - 67%
+        </div>
+    </div>
+</body>
+</html>
